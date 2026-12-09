@@ -61,3 +61,5 @@ preview-server.cjs 和本说明无需上传。
 - banners.css / banners.js / assets/banners/：Banner 设计独立案例，含 10 张作品；大图背景、右侧作品选择、分类筛选、键盘切换和完整图片查看。手机端改为横向作品列表。
 
 - 个人信息：张璠，作品时间 2021–2026。assets/zhangfan-portrait.webp 为个人照片；assets/resume-zhangfan.pdf 为“个人简历”按钮指向的 PDF 文件。
+
+- rollups.js / assets/rollups/：易拉宝设计栏目，含 7 张长幅作品及放大查看交互。

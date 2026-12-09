@@ -21,7 +21,7 @@
   function select(i){
     if(!items.length)return;
     index=i;const p=items[index];
-    background.src=asset(p);
+    background.src=asset(p);background.alt=p.title;background.width=p.width;background.height=p.height;
     background.classList.remove('banner-image-enter');void background.offsetWidth;background.classList.add('banner-image-enter');
     dialog.querySelector('.banner-feature-number').textContent=number(index);
     dialog.querySelector('.banner-feature-title').textContent=p.title;
@@ -38,6 +38,7 @@
   dialog.querySelectorAll('[data-banner-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.bannerFilter;selection=items.map((_,i)=>i).filter(i=>filter==='全部'||items[i].category===filter);dialog.querySelectorAll('[data-banner-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));select(selection.includes(index)?index:selection[0])});
   dialog.querySelector('.banner-prev').onclick=()=>step(-1);dialog.querySelector('.banner-next').onclick=()=>step(1);
   dialog.querySelector('.banner-expand').onclick=()=>{if(!items.length)return;renderViewer();viewer.showModal()};
+  dialog.querySelector('.banner-artwork').onclick=()=>dialog.querySelector('.banner-expand').click();
   dialog.querySelector('.banner-close').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');trigger?.focus()});
   viewer.querySelector('.banner-viewer-close').onclick=()=>viewer.close();viewer.querySelector('.banner-viewer-prev').onclick=()=>step(-1);viewer.querySelector('.banner-viewer-next').onclick=()=>step(1);

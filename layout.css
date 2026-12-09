@@ -1,0 +1,13 @@
+/* A shared outer frame keeps every main section aligned at all screen sizes. */
+:root{--section-width:1320px;--section-gutter:4%}
+body>header,main>section:is(.hero,.work,.longform,.about,.contact),body>footer{
+  width:calc(100% - var(--section-gutter) * 2);
+  max-width:var(--section-width);
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* Consistent project covers; full artwork stays in project details. */
+#directoryResults #projects .project .project-image{aspect-ratio:16/9}
+.directory-results .project[data-layout="rollups"] .project-image img{object-fit:cover;object-position:center;transform:none}
+.directory-results .project[data-layout="rollups"]:hover .project-image img{transform:scale(1.025)}
