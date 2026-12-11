@@ -1,4 +1,6 @@
-# 设计师作品集网站源码
+# 张璠设计作品集网站完整源码
+
+整理日期：2026-12-11。对应已上线图片优化版本，源码提交：ce52b9613b7d18bbfab4115753546b9b3361456e。
 
 这是当前作品集网站的完整静态源码，包含页面、样式、交互和所有网站使用的图片。无需数据库、API Key 或构建步骤。
 
@@ -31,11 +33,11 @@
 - assets/posters/index.json：13张节日海报的标题与图片尺寸。
 - preview-server.cjs：仅用于本机预览的静态服务器，不用于公网生产托管。
 
-样式加载顺序是 style.css、hero.css、longform.css、theme.css、catalog.css、posters.css。后加载的规则可能覆盖前面的规则。
+样式加载顺序是 style.css、hero.css、longform.css、theme.css、catalog.css、posters.css、banners.css、layout.css。后加载的规则可能覆盖前面的规则。
 
 ## 修改图片
 
-普通作品的 cover 和 pages 对应 assets/thumb-编号.webp 与 assets/work-编号.webp。
+普通作品的 pages 对应 assets/work-编号.webp 高清图；coverImage 指定独立封面缩略图，通常为 assets/cover-编号.webp。
 coverImage 字段可以直接指定自定义封面路径。
 公众号图片在 assets/longform/，节日海报在 assets/posters/。
 更换图片时可用同名、同格式图片覆盖；如修改文件名，还需修改 HTML 或对应 JSON 中的引用。
@@ -63,3 +65,13 @@ preview-server.cjs 和本说明无需上传。
 - 个人信息：张璠，作品时间 2021–2026。assets/zhangfan-portrait.webp 为个人照片；assets/resume-zhangfan.pdf 为“个人简历”按钮指向的 PDF 文件。
 
 - rollups.js / assets/rollups/：易拉宝设计栏目，含 7 张长幅作品及放大查看交互。
+
+## 本次图片优化
+
+- image-loading.js：图片进入可视区域附近时才赋予 src；首批可见图片优先加载，隐藏详情图片不提前请求。
+- assets/cover-*.webp：普通项目的独立封面缩略图。
+- assets/*/*-preview.webp：海报、Banner、易拉宝及公众号长图的轻量预览图。
+- 高清原图保留原路径；普通项目详情打开后加载高清图，海报与易拉宝点开放大后加载高清图，公众号点“展开长图”后加载高清图，Banner 打开栏目后加载当前作品高清图。
+- 首屏采用 CSS 几何图形，没有作品图片；滚动到作品区域后优先加载可见封面。
+- 编辑图片时需同时维护预览图与高清图；预览图不要覆盖高清原图。
+- index.html 的 data-src 由 image-loading.js 按需转换为 src，请保留该脚本且让其在 app.js 之前加载。

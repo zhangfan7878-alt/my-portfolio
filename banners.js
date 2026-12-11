@@ -8,7 +8,7 @@
     rail.replaceChildren();
     selection.filter(i=>i!==index).forEach(i=>{
       const p=items[i],button=document.createElement('button');button.className='banner-card';button.setAttribute('aria-label',`选择 Banner ${number(i)}：${p.title}`);
-      const img=document.createElement('img');img.src=asset(p,true);img.alt='';img.width=p.width;img.height=p.height;img.loading='lazy';
+      const img=document.createElement('img');img.dataset.src=`assets/banners/${p.slug}-preview.webp`;img.alt='';img.width=p.width;img.height=p.height;img.loading='lazy';
       const num=document.createElement('span');num.className='banner-card-number';num.textContent=number(i);num.setAttribute('aria-hidden','true');
       const copy=document.createElement('span');copy.className='banner-card-copy';
       const title=document.createElement('strong');title.textContent=p.title;
@@ -33,8 +33,8 @@
   }
   function step(delta){const at=selection.indexOf(index);select(selection[(at+delta+selection.length)%selection.length])}
   function renderViewer(){const p=items[index],img=viewer.querySelector('img');img.src=asset(p);img.alt=p.title;img.width=p.width;img.height=p.height;viewer.querySelector('h2').textContent=`${number(index)} / ${String(items.length).padStart(2,'0')}　${p.title}`;viewer.scrollTop=0}
-  const ready=fetch('assets/banners/index.json').then(r=>{if(!r.ok)throw Error('Banner load failed');return r.json()}).then(data=>{items=data;selection=items.map((_,i)=>i);select(0)}).catch(()=>{rail.textContent='作品暂未加载成功，请刷新后重试。';dialog.querySelector('.banner-expand').disabled=true;dialog.querySelectorAll('.banner-prev,.banner-next,.banner-filters button').forEach(b=>b.disabled=true)});
-  window.openBannerCase=button=>{trigger=button;dialog.showModal();dialog.scrollTop=0;document.body.classList.add('modal-open');ready.then(()=>{rail.scrollTop=0})};
+  const ready=fetch('assets/banners/index.json').then(r=>{if(!r.ok)throw Error('Banner load failed');return r.json()}).then(data=>{items=data;selection=items.map((_,i)=>i)}).catch(()=>{rail.textContent='作品暂未加载成功，请刷新后重试。';dialog.querySelector('.banner-expand').disabled=true;dialog.querySelectorAll('.banner-prev,.banner-next,.banner-filters button').forEach(b=>b.disabled=true)});
+  window.openBannerCase=button=>{trigger=button;dialog.showModal();dialog.scrollTop=0;document.body.classList.add('modal-open');ready.then(()=>{if(items.length)select(index);rail.scrollTop=0})};
   dialog.querySelectorAll('[data-banner-filter]').forEach(button=>button.onclick=()=>{filter=button.dataset.bannerFilter;selection=items.map((_,i)=>i).filter(i=>filter==='全部'||items[i].category===filter);dialog.querySelectorAll('[data-banner-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));select(selection.includes(index)?index:selection[0])});
   dialog.querySelector('.banner-prev').onclick=()=>step(-1);dialog.querySelector('.banner-next').onclick=()=>step(1);
   dialog.querySelector('.banner-expand').onclick=()=>{if(!items.length)return;renderViewer();viewer.showModal()};
